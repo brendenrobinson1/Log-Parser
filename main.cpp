@@ -112,9 +112,9 @@ public:
             }
         }
         else
-            {
+        {
             cout << "Log file loaded successfully \n";
-            }
+        }
         int lineNum = 0;
         while (getline(file, line)) {
             lineNum++;
@@ -265,11 +265,11 @@ public:
 
         cout << "Successful logins after 3+ failed attempts:  " << suspiciousLoginsCount << "\n";
 
-		for (const auto& entry : susIpAddresses) {
-			if (entry.second >= 3) {
-			    cout << "suspicious " << entry.first << "\n";
-			}
-		}
+        for (const auto& entry : susIpAddresses) {
+            if (entry.second >= 3) {
+                cout << "suspicious " << entry.first << "\n";
+            }
+        }
     }
 
 
@@ -298,13 +298,13 @@ public:
             uniqueIpAddresses.insert(log.ip);
             uniqueUsers.insert(log.user);
         }
-        
-            cout << "There were " << uniqueIpAddresses.size() << " unique IP addresses \n";
-            cout << "There were " << uniqueUsers.size() << " unique usernames \n";
-            cout << "There were " << info << " informational events \n";
-            cout << "There were " << failureLogin << " failures \n";
-            cout << "There were " << successLogin << " successful logins \n";
-            cout << "There were " << warning << " warnings \n";
+
+        cout << "There were " << uniqueIpAddresses.size() << " unique IP addresses \n";
+        cout << "There were " << uniqueUsers.size() << " unique usernames \n";
+        cout << "There were " << info << " informational events \n";
+        cout << "There were " << failureLogin << " failures \n";
+        cout << "There were " << successLogin << " successful logins \n";
+        cout << "There were " << warning << " warnings \n";
     }
 
 
@@ -341,18 +341,18 @@ public:
                 successfulLogin++;
             }
         }
-        
+
         for (const LogEntry& log : logs) {
             uniqueIpAddresses.insert(log.ip);
             uniqueUsers.insert(log.user);
         }
-        
+
         for (const auto& entry : susIpAddresses) {
             if (entry.second >= 3) {
                 susIpCount++;
             }
         }
-        
+
         for (const LogEntry& log: logs) {
             if (log.level == "INFO" && log.event == "login") {
                 if ( susIpAddresses.contains((log.ip) ) && susIpAddresses.at(log.ip) >= 3) {
@@ -360,29 +360,29 @@ public:
                 }
             }
         }
-        
-            report << "========= LogSentry Report =======\n";
-            report << "\n";
-            report << "\n";
-            cout << "Report generated successfully. \n";
-            report << "\n";
-            report << "There were " << logs.size() << " logs generated successfully.\n";
-            report << "\n";
-            report << "There were " << uniqueIpAddresses.size() << " unique ip addresses. \n";
-            report << "\n";
-            report << "There were " << uniqueUsers.size() << " unique usernames. \n";
-            report << "\n";
-            report << "There were " << info << " informational events. \n";
-            report << "\n";
-            report << "There were " << warning << " warnings. \n";
-            report << "\n";
-            report << "There were " << failedLogins << " failed login attempts. \n";
-            report << "\n";
-            report << "There were " << successfulLogin << " successful logins. \n";
-            report << "\n";
-            report << "IPs with 3+ failed login attempts: " << susIpCount <<"\n";
-            report << "\n";
-            report << "Successful logins after 3+ failures: " << suspiciousLoginsExport << "\n";
+
+        report << "========= LogSentry Report =======\n";
+        report << "\n";
+        report << "\n";
+        cout << "Report generated successfully. \n";
+        report << "\n";
+        report << "There were " << logs.size() << " logs generated successfully.\n";
+        report << "\n";
+        report << "There were " << uniqueIpAddresses.size() << " unique ip addresses. \n";
+        report << "\n";
+        report << "There were " << uniqueUsers.size() << " unique usernames. \n";
+        report << "\n";
+        report << "There were " << info << " informational events. \n";
+        report << "\n";
+        report << "There were " << warning << " warnings. \n";
+        report << "\n";
+        report << "There were " << failedLogins << " failed login attempts. \n";
+        report << "\n";
+        report << "There were " << successfulLogin << " successful logins. \n";
+        report << "\n";
+        report << "IPs with 3+ failed login attempts: " << susIpCount <<"\n";
+        report << "\n";
+        report << "Successful logins after 3+ failures: " << suspiciousLoginsExport << "\n";
     }
 
     // function  for when user selects menu option and calls appropriate function
@@ -421,7 +421,23 @@ public:
             cout << "Invalid selection\n";
         }
     }
+
+    
+    
+    
+    
+    
+    // function to detect failed login bursts
+    void detectBursts() {
+        vector<string> timeParts = parse(log.time, ':');
+
+    }
 };
+
+
+
+
+
 
 
 
