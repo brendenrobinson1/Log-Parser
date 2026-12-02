@@ -440,7 +440,6 @@ public:
 
 
 
-
     int main() {
         logSentry myLogSentry;
         while (keepRunning) {
