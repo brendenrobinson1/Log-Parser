@@ -1,3 +1,4 @@
+// Next objective work on time comparisons
 #include <vector>
 #include <fstream>
 #include <iostream>
@@ -81,6 +82,7 @@ public:
         cout << "4. Display suspicious events\n";
         cout << "5. Export report\n";
         cout << "6. Exit\n";
+        cout << "7. Burst Detector\n";
         cout << "\n";
         menuSelection();
     }
@@ -283,6 +285,11 @@ public:
         int warning = 0;
 
         for (const LogEntry& log : logs) {
+
+
+            vector<string> timeParsed = parse(log.time, ':');
+           // cout << timeParsed[0] << timeParsed[1] << timeParsed[2] << "\n";
+
             if (log.level == "WARN") {
                 warning++;
             }
@@ -299,12 +306,15 @@ public:
             uniqueUsers.insert(log.user);
         }
 
+        detectBursts();
+
         cout << "There were " << uniqueIpAddresses.size() << " unique IP addresses \n";
         cout << "There were " << uniqueUsers.size() << " unique usernames \n";
         cout << "There were " << info << " informational events \n";
         cout << "There were " << failureLogin << " failures \n";
         cout << "There were " << successLogin << " successful logins \n";
         cout << "There were " << warning << " warnings \n";
+
     }
 
 
@@ -320,6 +330,7 @@ public:
         int suspiciousLoginsExport = 0;
         int susIpCount = 0;
 
+
         ofstream report("LogSentry_Report.txt");
         if (!report.is_open()) {
             cout << "Unable to open logsentry_report.txt";
@@ -327,6 +338,8 @@ public:
         }
 
         for (const LogEntry& log : logs) {
+
+
             if (log.level == "INFO") {
                 info++;
             }
@@ -422,17 +435,30 @@ public:
         }
     }
 
-    
-    
-    
-    
-    
+
+
+
+
+
     // function to detect failed login bursts
     void detectBursts() {
-        vector<string> timeParts = parse(log.time, ':');
+        for (const LogEntry& log : logs) {
+            vector<string> timeStrings = parse(log.time, ':');
+            if (timeStrings.size() != 3) {
+                continue;
+            }
+            int hours = stoi(timeStrings[0]);
+            int minutes = stoi(timeStrings[1]);
+            int seconds = stoi(timeStrings[2]);
+            int secondsSinceMidnight = hours * 3600 + minutes * 60 + seconds;
 
+            std::cout << log.time << " -> " << secondsSinceMidnight <<" seconds\n";
+
+
+        }
     }
 };
+
 
 
 
@@ -447,3 +473,10 @@ public:
         }
         return 0;
     }
+
+
+
+
+
+
+
