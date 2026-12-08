@@ -1,7 +1,3 @@
-//
-// TODO: Retain first failed login timestamp outside loop.
-// Compare current timestamp against stored timestamp.
-// Determine whether failure falls within 300-second window.
 #include <vector>
 #include <fstream>
 #include <iostream>
@@ -86,7 +82,6 @@ public:
         cout << "4. Display suspicious events\n";
         cout << "5. Export report\n";
         cout << "6. Exit\n";
-        cout << "7. Burst Detector\n";
         cout << "\n";
         menuSelection();
     }
@@ -449,6 +444,7 @@ public:
         int firstFailedLogin = -1;
         int secondsSinceMidnight;
         for (const LogEntry& log : logs) {
+            if (log.level == "ERROR" && log.event == "login") {
             vector<string> timeStrings = parse(log.time, ':');
 
             if (timeStrings.size() != 3) {
@@ -460,21 +456,16 @@ public:
             int seconds = stoi(timeStrings[2]);
             secondsSinceMidnight = hours * 3600 + minutes * 60 + seconds;
 
+                if (firstFailedLogin == -1) {
+                    firstFailedLogin = secondsSinceMidnight;
+                }
 
-            if (firstFailedLogin == -1)
-            {
-                firstFailedLogin = secondsSinceMidnight;
+                cout << "\n";
+                cout << "First timestamp: "<< firstFailedLogin << "\n";
+                cout << "Current timestamp: " << secondsSinceMidnight << "\n";
+                cout << "Difference: " << secondsSinceMidnight - firstFailedLogin << " seconds\n";
+                cout << "\n";
             }
-
-            cout << "\n";
-            cout << "First timestamp: "<< firstFailedLogin << "\n";
-            cout << "Current timestamp: " << secondsSinceMidnight << "\n";
-            cout << "Difference: " << secondsSinceMidnight - firstFailedLogin << " seconds\n";
-            cout << "\n";
-
-
-
-
         }
     }
 };
