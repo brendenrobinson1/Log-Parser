@@ -1,3 +1,4 @@
+// Next Goal: work on deque and remove firstFailedLogin
 #include <vector>
 #include <fstream>
 #include <iostream>
@@ -427,7 +428,6 @@ public:
         else if (selection == 6) {
             cout << "Exiting program\n";
             keepRunning = false;
-
         }
         else {
             cout << "Invalid selection\n";
@@ -460,11 +460,21 @@ public:
                     firstFailedLogin = secondsSinceMidnight;
                 }
 
-                cout << "\n";
-                cout << "First timestamp: "<< firstFailedLogin << "\n";
-                cout << "Current timestamp: " << secondsSinceMidnight << "\n";
-                cout << "Difference: " << secondsSinceMidnight - firstFailedLogin << " seconds\n";
-                cout << "\n";
+                if (secondsSinceMidnight - firstFailedLogin <= 300)
+                {
+                    cout << "\n";
+                    cout << "First timestamp: "<< firstFailedLogin << "\n";
+                    cout << "Current timestamp: " << secondsSinceMidnight << "\n";
+                    cout << "Difference: " << secondsSinceMidnight - firstFailedLogin << " seconds\n";
+                    cout << "\n";
+                }
+                else if (secondsSinceMidnight - firstFailedLogin >= 300)
+                {
+
+
+
+
+                }
             }
         }
     }
@@ -483,7 +493,6 @@ public:
         }
         return 0;
     }
-
 
 
 
