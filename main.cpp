@@ -1,4 +1,7 @@
-// Next objective work on time comparisons
+//
+// TODO: Retain first failed login timestamp outside loop.
+// Compare current timestamp against stored timestamp.
+// Determine whether failure falls within 300-second window.
 #include <vector>
 #include <fstream>
 #include <iostream>
@@ -63,7 +66,8 @@ struct LogEntry {
 };
 
 
-class logSentry {
+class logSentry
+{
 public:
     // vector to store log entry objects
     vector<LogEntry> logs;
@@ -288,7 +292,7 @@ public:
 
 
             vector<string> timeParsed = parse(log.time, ':');
-           // cout << timeParsed[0] << timeParsed[1] << timeParsed[2] << "\n";
+            // cout << timeParsed[0] << timeParsed[1] << timeParsed[2] << "\n";
 
             if (log.level == "WARN") {
                 warning++;
@@ -442,23 +446,38 @@ public:
 
     // function to detect failed login bursts
     void detectBursts() {
+        int firstFailedLogin = -1;
+        int secondsSinceMidnight;
         for (const LogEntry& log : logs) {
             vector<string> timeStrings = parse(log.time, ':');
+
             if (timeStrings.size() != 3) {
                 continue;
             }
+
             int hours = stoi(timeStrings[0]);
             int minutes = stoi(timeStrings[1]);
             int seconds = stoi(timeStrings[2]);
-            int secondsSinceMidnight = hours * 3600 + minutes * 60 + seconds;
+            secondsSinceMidnight = hours * 3600 + minutes * 60 + seconds;
 
-            std::cout << log.time << " -> " << secondsSinceMidnight <<" seconds\n";
+
+            if (firstFailedLogin == -1)
+            {
+                firstFailedLogin = secondsSinceMidnight;
+            }
+
+            cout << "\n";
+            cout << "First timestamp: "<< firstFailedLogin << "\n";
+            cout << "Current timestamp: " << secondsSinceMidnight << "\n";
+            cout << "Difference: " << secondsSinceMidnight - firstFailedLogin << " seconds\n";
+            cout << "\n";
+
+
 
 
         }
     }
 };
-
 
 
 
