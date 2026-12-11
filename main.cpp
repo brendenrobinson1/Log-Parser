@@ -1,4 +1,4 @@
-// Next Goal: work on deque and remove firstFailedLogin
+// Next goal: remember an active burst without repeatedly counting failures
 #include <vector>
 #include <fstream>
 #include <iostream>
@@ -288,7 +288,6 @@ public:
 
 
             vector<string> timeParsed = parse(log.time, ':');
-            // cout << timeParsed[0] << timeParsed[1] << timeParsed[2] << "\n";
 
             if (log.level == "WARN") {
                 warning++;
@@ -440,40 +439,38 @@ public:
 
 
     // function to detect failed login bursts
-    void detectBursts() {
-        int firstFailedLogin = -1;
+    void detectBursts()
+    {
+        deque<int> failedLogins;
         int secondsSinceMidnight;
-        for (const LogEntry& log : logs) {
-            if (log.level == "ERROR" && log.event == "login") {
-            vector<string> timeStrings = parse(log.time, ':');
 
-            if (timeStrings.size() != 3) {
-                continue;
-            }
-
-            int hours = stoi(timeStrings[0]);
-            int minutes = stoi(timeStrings[1]);
-            int seconds = stoi(timeStrings[2]);
-            secondsSinceMidnight = hours * 3600 + minutes * 60 + seconds;
-
-                if (firstFailedLogin == -1) {
-                    firstFailedLogin = secondsSinceMidnight;
+        for (const LogEntry& log : logs)
+        {
+            if (log.level == "ERROR" && log.event == "login")
+            {
+                vector<string> timeStrings = parse(log.time, ':');
+                if (timeStrings.size() != 3) {
+                    continue;
                 }
 
-                if (secondsSinceMidnight - firstFailedLogin <= 300)
+                int hours = stoi(timeStrings[0]);
+                int minutes = stoi(timeStrings[1]);
+                int seconds = stoi(timeStrings[2]);
+                secondsSinceMidnight = hours * 3600 + minutes * 60 + seconds;
+
+                failedLogins.push_front(secondsSinceMidnight);
+                while (secondsSinceMidnight - failedLogins.back() > 300)
                 {
-                    cout << "\n";
-                    cout << "First timestamp: "<< firstFailedLogin << "\n";
-                    cout << "Current timestamp: " << secondsSinceMidnight << "\n";
-                    cout << "Difference: " << secondsSinceMidnight - firstFailedLogin << " seconds\n";
-                    cout << "\n";
+                    failedLogins.pop_back();
                 }
-                else if (secondsSinceMidnight - firstFailedLogin >= 300)
+                if (failedLogins.size() > 2)
                 {
-
-
-
-
+                    for (const auto& timeStamp : failedLogins)
+                    {
+                        cout << timeStamp<< "\n";
+                    }
+						cout << failedLogins.size() << "\n";
+						cout << "\n";
                 }
             }
         }
